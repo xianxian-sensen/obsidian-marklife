@@ -1,0 +1,6 @@
+'use strict';
+const fs=require('fs'),Module=require('module'),path=require('path'),{performance}=require('perf_hooks');const M=require('../src/model'),D=require('../src/document');
+function load(file){const mod=new Module(file,module);mod.filename=file;mod.paths=Module._nodeModulePaths(path.resolve(__dirname,'..'));mod._compile(fs.readFileSync(file,'utf8'),file);return mod.exports;}
+const e=M.event({id:'event',name:'记录',attributes:[]});const records=Array.from({length:3000},(_,i)=>({id:'r'+i,eventId:e.id,recordTime:new Date(Date.UTC(2026,0,1)+i*60000).toISOString(),values:{},note:'记录 '+i,photos:[]}));const raw=D.encode({format:'marklife',schema:1,events:[e],records});
+async function run(Store){let changes=0;const vault={getAbstractFileByPath:()=>({path:'记录/MarkLife.md'}),read:async()=>raw};const s=new Store(vault,()=>changes++);const a=performance.now();await s.load();const cold=performance.now()-a;const b=performance.now();for(let i=0;i<30;i++)await s.load();return {records:3000,reloads:30,coldMs:cold,warmMs:performance.now()-b,notifications:changes};}
+(async()=>{const before=await run(load(process.argv[2]).Store),after=await run(require('../src/store').Store);console.log(JSON.stringify({before,after,speedup:before.warmMs/after.warmMs},null,2));})();
