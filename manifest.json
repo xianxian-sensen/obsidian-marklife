@@ -1,7 +1,7 @@
 {
   "id": "marklife",
   "name": "MarkLife",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "minAppVersion": "1.6.0",
   "description": "自定义事件、快速记录、趋势矩阵与时间线。独立运行，数据存于 Markdown。",
   "author": "线线",
