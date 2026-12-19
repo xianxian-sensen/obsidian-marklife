@@ -1,6 +1,6 @@
 {
   "name": "obsidian-marklife",
-  "version": "1.5.18",
+  "version": "1.1.1",
   "private": true,
   "description": "Independent event records and habit tracking for Obsidian",
   "scripts": {
